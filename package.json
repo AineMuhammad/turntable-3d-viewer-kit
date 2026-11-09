@@ -1,0 +1,47 @@
+{
+  "name": "turntable-kit",
+  "private": true,
+  "version": "1.0.0",
+  "description": "3D product viewer starter kit: <product-viewer> web component, React component and docs site from one codebase.",
+  "type": "module",
+  "workspaces": [
+    "packages/viewer",
+    "packages/react",
+    "apps/docs"
+  ],
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "build:packages": "npm run build -w @turntable/viewer && npm run build -w @turntable/react",
+    "build": "npm run build:packages && npm run build -w @turntable/docs",
+    "dev": "npm run build:packages && concurrently -n viewer,react,docs -c blue,magenta,green \"npm run dev -w @turntable/viewer\" \"npm run dev -w @turntable/react\" \"npm run dev -w @turntable/docs\"",
+    "lint": "eslint .",
+    "typecheck": "tsc -p tsconfig.json && npm run typecheck --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "size": "node scripts/check-size.mjs",
+    "seed": "tsx scripts/seed/index.ts",
+    "posters": "tsx scripts/render-posters.ts",
+    "preview": "node scripts/serve-static.mjs apps/docs/out"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^24.0.0",
+    "@types/three": "^0.187.0",
+    "concurrently": "^10.0.7",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^16.4.0",
+    "jsdom": "^31.0.0",
+    "three": "^0.187.0",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.72.2",
+    "vitest": "^5.1.0"
+  }
+}

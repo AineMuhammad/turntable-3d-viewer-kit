@@ -1,0 +1,47 @@
+{
+  "name": "@turntable/react",
+  "version": "1.0.0",
+  "description": "React component for the <product-viewer> 3D product viewer.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "sideEffects": false,
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/types/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "3d",
+    "gltf",
+    "product-viewer",
+    "three"
+  ],
+  "scripts": {
+    "build": "node build.mjs && tsc -p tsconfig.build.json",
+    "dev": "node build.mjs --watch",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@turntable/viewer": "1.0.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.2.0",
+    "three": ">=0.170.0 <0.200.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  }
+}

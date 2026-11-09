@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Turntable · plain HTML example</title>
+    <!-- The only thing a site needs: one module script. -->
+    <script type="module" src="/cdn/product-viewer.js"></script>
+    <style>
+      :root { color-scheme: light dark; --accent: #0f766e; }
+      body { margin: 0; padding: 16px; font: 15px/1.5 system-ui, sans-serif; background: Canvas; color: CanvasText; }
+      main { display: grid; gap: 24px; max-width: 960px; margin: 0 auto; }
+      @media (min-width: 720px) { main { grid-template-columns: 1fr 1fr; } }
+      h2 { font-size: 16px; margin: 0 0 8px; }
+      product-viewer { --pv-accent: var(--accent); --pv-background: #f3f4f6; }
+      .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .actions button { min-height: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid #d1d5db; background: #fff; color: #111827; font: inherit; cursor: pointer; }
+      .actions button:focus-visible { outline: 3px solid #2563eb; outline-offset: 2px; }
+      output { display: block; margin-top: 8px; font: 12px ui-monospace, monospace; color: #4b5563; min-height: 1.5em; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section>
+        <h2>Material variants</h2>
+        <product-viewer id="chair" src="/models/armchair.glb" poster="/posters/armchair.webp"
+          alt="Hollis lounge chair" swatch-labels fullscreen ar></product-viewer>
+        <output id="chair-status" aria-live="polite"></output>
+      </section>
+
+      <section>
+        <h2>Hotspots &amp; camera</h2>
+        <product-viewer id="lamp" src="/models/lamp.glb" poster="/posters/lamp.webp" alt="Arden table lamp">
+          <script type="application/json">
+            {
+              "hotspots": [
+                { "id": "shade", "position": [0, 0.42, 0.13], "normal": [0, 0.33, 1],
+                  "label": "Hand-stitched linen shade",
+                  "description": "Belgian linen diffuses light into a warm, even glow." },
+                { "id": "dimmer", "position": [0, 0.043, 0.06], "normal": [0, 1, 0.4],
+                  "label": "Touch dimmer", "description": "Tap to cycle through three brightness levels.",
+                  "orbit": "0deg 40deg 0.7m" },
+                { "id": "cable", "position": [0, 0.009, -0.14], "normal": [0, 0.5, -1],
+                  "label": "Braided fabric cable", "description": "2 m cable exits at the back.", "view": "back" }
+              ]
+            }
+          </script>
+        </product-viewer>
+        <div class="actions">
+          <button type="button" data-view="front">Front</button>
+          <button type="button" data-view="back">Show the back</button>
+          <button type="button" data-reset>Reset</button>
+        </div>
+        <output id="lamp-status" aria-live="polite"></output>
+      </section>
+    </main>
+
+    <script type="module">
+      const chair = document.getElementById('chair');
+      const lamp = document.getElementById('lamp');
+      const chairStatus = document.getElementById('chair-status');
+      const lampStatus = document.getElementById('lamp-status');
+
+      chair.addEventListener('variant-change', (event) => {
+        chairStatus.textContent = `variant-change: ${event.detail.name} (${event.detail.source})`;
+      });
+      lamp.addEventListener('hotspot-select', (event) => {
+        lampStatus.textContent = `hotspot-select: ${event.detail.id}`;
+      });
+      document.querySelectorAll('[data-view]').forEach((button) =>
+        button.addEventListener('click', () => lamp.showView(button.dataset.view)),
+      );
+      document.querySelector('[data-reset]').addEventListener('click', () => lamp.resetCamera());
+    </script>
+  </body>
+</html>

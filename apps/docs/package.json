@@ -1,0 +1,30 @@
+{
+  "name": "@turntable/docs",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "predev": "node scripts/copy-cdn.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/copy-cdn.mjs",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@turntable/react": "1.0.0",
+    "@turntable/viewer": "1.0.0",
+    "next": "16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@next/eslint-plugin-next": "16.4.6",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "shiki": "^4.6.0",
+    "tailwindcss": "^4.3.5"
+  }
+}
