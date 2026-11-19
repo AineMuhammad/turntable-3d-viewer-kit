@@ -4,7 +4,7 @@ Turntable is a 3D product viewer you can put on any storefront. One TypeScript c
 
 ## Screenshots
 
-<!-- Add screenshots here: docs home (hero viewer), variants example, hotspots example, showcase on mobile. -->
+![Material variants example in the docs site](docs/screenshots/variants.jpg)
 
 ## Features
 
